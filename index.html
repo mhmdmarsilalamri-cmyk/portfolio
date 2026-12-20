@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محمد مارسيل العامري | مطور أنظمة سطح مكتب ومواقع وتطبيقات</title>
+  <style>
+    :root {
+      --bg: #081220;
+      --surface: #0f2036;
+      --surface-2: #142a46;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #0ea5e9;
+      --primary-dark: #0284c7;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(14, 165, 233, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 20%, rgba(245, 158, 11, 0.09), transparent 34%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(8, 18, 32, 0.86);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #0369a1);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.28);
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.25);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: rgba(14, 165, 233, 0.5);
+      background: rgba(14, 165, 233, 0.08);
+    }
+
+    .btn-wa {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 46px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(14, 165, 233, 0.3);
+      color: #7dd3fc;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.3;
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .tagline {
+      font-size: 18px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 600px;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-card {
+      background: linear-gradient(160deg, var(--surface), #0c1b2e);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .stack-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      background: rgba(148, 163, 184, 0.1);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Sections */
+    section {
+      padding: 48px 0;
+    }
+
+    .section-head {
+      margin-bottom: 28px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .section-head h2 {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .service-card:hover {
+      border-color: rgba(14, 165, 233, 0.45);
+      transform: translateY(-3px);
+    }
+
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(14, 165, 233, 0.14);
+      border: 1px solid rgba(14, 165, 233, 0.28);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
+
+    .service-card h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Filter */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: rgba(14, 165, 233, 0.16);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(14, 165, 233, 0.45);
+    }
+
+    .project-banner {
+      padding: 26px 22px;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+      min-height: 126px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .banner-blue {
+      background: linear-gradient(135deg, #0b2545 0%, #0e7490 100%);
+    }
+
+    .banner-amber {
+      background: linear-gradient(135deg, #172554 0%, #b45309 100%);
+    }
+
+    .banner-teal {
+      background: linear-gradient(135deg, #0f172a 0%, #0f766e 100%);
+    }
+
+    .banner-badge {
+      align-self: flex-start;
+      background: rgba(8, 18, 32, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #f8fafc;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .banner-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: #fff;
+      margin-top: 10px;
+    }
+
+    .project-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .project-desc {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+
+    .feature-list li::before {
+      content: "✓";
+      color: var(--success);
+      font-weight: 900;
+      margin-left: 8px;
+    }
+
+    .project-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+    }
+
+    .project-footer .btn {
+      flex: 1;
+    }
+
+    /* Contact CTA */
+    .cta-box {
+      background: linear-gradient(135deg, var(--surface) 0%, #0c233c 100%);
+      border: 1px solid rgba(14, 165, 233, 0.35);
+      border-radius: 24px;
+      padding: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .cta-box h2 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .cta-box p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 36px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 20px;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid rgba(14, 165, 233, 0.4);
+      border-radius: 20px;
+      max-width: 560px;
+      width: 100%;
+      padding: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h3 {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .modal p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .modal-features {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Floating WhatsApp */
+    .wa-float {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 40;
+      background: #10b981;
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .services-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .cta-box {
+        padding: 26px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-badge">م</span>
+        <span class="brand-name">محمد مارسيل العامري</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#services">الخدمات</a>
+        <a href="#projects">الأعمال</a>
+        <a href="#contact">تواصل معي</a>
+      </nav>
+      <a class="btn btn-wa btn-sm" href="https://wa.me/967770436309?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D8%A7%D9%87%D8%AF%D8%AA%20%D9%85%D8%B9%D8%B1%D8%B6%20%D8%A3%D8%B9%D9%85%D8%A7%D9%84%D9%83%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%86%D8%B8%D8%A7%D9%85." target="_blank" rel="noopener">
+        واتساب مباشر
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">لحج، اليمن &nbsp;•&nbsp; متاح لتنفيذ الأنظمة والمشاريع</div>
+          <h1>مرحباً، أنا <span>محمد مارسيل العامري</span><br />مطور أنظمة سطح مكتب ومواقع وتطبيقات</h1>
+          <div class="tagline">«اشرح لي مشكلتك... لنحولها إلى حل تقني متطور»</div>
+          <p>
+            أساعد المحلات، العيادات، المستشفيات، والمدارس على الانتقال من الدفاتر الورقية إلى أنظمة عربية سهلة وسريعة تعمل بدون إنترنت، مع ميزات عملية مثل بطاقات QR الحقيقية وتصدير الكشوفات بصيغة PDF.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">تصفّح المشاريع</a>
+            <a href="https://wa.me/967770436309?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%B9%D8%B1%D8%B6%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%20%D9%84%D8%A3%D8%AD%D8%AF%20%D8%A3%D9%86%D8%B8%D9%85%D8%AA%D9%83." class="btn btn-wa" target="_blank" rel="noopener">اطلب نسخة أو استشارة عبر واتساب</a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="stat-grid">
+            <div class="stat-box">
+              <span class="stat-num">3+</span>
+              <span class="stat-label">أنظمة جاهزة للعرض</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num">100%</span>
+              <span class="stat-label">تعمل بدون إنترنت</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num">QR</span>
+              <span class="stat-label">بطاقات حقيقية للمرضى</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num">PDF</span>
+              <span class="stat-label">كشوفات A4 متعددة الصفحات</span>
+            </div>
+          </div>
+          <div class="stack-list">
+            <span class="tag">C# WinForms</span>
+            <span class="tag">SQL Server</span>
+            <span class="tag">.NET Framework</span>
+            <span class="tag">تطبيقات الجوال</span>
+            <span class="tag">مواقع الويب</span>
+            <span class="tag">QR &amp; PDF</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>الخدمات التي أقدّمها</h2>
+            <p>حلول مبسّطة وواضحة تناسب أصحاب الأعمال وتوفّر ساعات العمل اليومية.</p>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="icon-box">💻</div>
+            <h3>تصميم التطبيقات والمواقع الإلكترونية</h3>
+            <p>تطبيقات جوال ومتاجر وصفحات تعريفية متجاوبة لزيادة مبيعاتك وإبراز مشروعك باحترافية.</p>
+          </div>
+          <div class="service-card">
+            <div class="icon-box">🧾</div>
+            <h3>أنظمة المتاجر والكاشير والفواتير</h3>
+            <p>فواتير سريعة، إدارة أسعار وديون، وطباعة نسخة الزبون والتجهيز بواجهة بسيطة بدون تعقيد.</p>
+          </div>
+          <div class="service-card">
+            <div class="icon-box">🏥</div>
+            <h3>أنظمة العيادات والمدارس والكشوفات</h3>
+            <p>سجلات المرضى والمواعيد المؤكدة ببطاقة QR حقيقية، وكشوفات طلاب ودرجات ورسوم مع تصدير PDF.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>نماذج من مشاريعي الجاهزة</h2>
+            <p>اضغط على أي مشروع لعرض التفاصيل الكاملة أو طلب نسخة مخصصة باسم مؤسستك.</p>
+          </div>
+          <div class="filters" role="tablist" aria-label="تصفية المشاريع">
+            <button class="filter-btn active" data-filter="all">الكل</button>
+            <button class="filter-btn" data-filter="medical">القطاع الطبي</button>
+            <button class="filter-btn" data-filter="school">المدارس</button>
+            <button class="filter-btn" data-filter="shop">المتاجر والفواتير</button>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <article class="project-card" data-category="medical">
+            <div class="project-banner banner-blue">
+              <span class="banner-badge">C# WinForms • SQL Server</span>
+              <div class="banner-title">نظام إدارة المستشفيات والعيادات + بطاقة QR</div>
+            </div>
+            <div class="project-body">
+              <p class="project-desc">
+                نظام متكامل لإدارة المرضى، المواعيد، العيادات، طابور الانتظار، ولوحة المدير الطبي مع واجهات عربية متجاوبة تلقائياً على جميع الشاشات.
+              </p>
+              <ul class="feature-list">
+                <li>بطاقة مريض مصمّمة جاهزة للتصدير كصورة PNG</li>
+                <li>رمز QR حقيقي يعرض المواعيد المؤكدة والقادمة فقط عند المسح</li>
+                <li>شاشة رئيسية تتوزع تلقائياً ونوافذ فرعية متوازنة</li>
+              </ul>
+              <div class="project-footer">
+                <button class="btn btn-outline btn-sm" onclick="openModal('hospital')">عرض التفاصيل</button>
+                <a class="btn btn-wa btn-sm" href="https://wa.me/967770436309?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%B9%D9%86%20%D9%86%D8%B8%D8%A7%D9%85%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%8A%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%B9%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA%20QR." target="_blank" rel="noopener">اطلب النظام</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card" data-category="school">
+            <div class="project-banner banner-amber">
+              <span class="banner-badge">C# WinForms • PDF A4</span>
+              <div class="banner-title">نظام كشوفات الطلاب وتصدير PDF متعدد الصفحات</div>
+            </div>
+            <div class="project-body">
+              <p class="project-desc">
+                يستبدل الدفاتر الورقية الثقيلة بنظام عربي خفيف يبحث عن أي طالب في لحظة ويُخرج كشوفات رسمية جاهزة للطباعة بعدد صفحات غير محدود.
+              </p>
+              <ul class="feature-list">
+                <li>تصدير PDF مقاس A4 مع تكرار رأس الجدول في كل صفحة</li>
+                <li>ترقيم تلقائي (صفحة X من Y) وملخص ختامي للرسوم والمعدلات</li>
+                <li>تصفية حسب الصف وبحث فوري بالاسم مع معاينة قبل الطباعة</li>
+              </ul>
+              <div class="project-footer">
+                <button class="btn btn-outline btn-sm" onclick="openModal('school')">عرض التفاصيل</button>
+                <a class="btn btn-wa btn-sm" href="https://wa.me/967770436309?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%B9%D9%86%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%83%D8%B4%D9%88%D9%81%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B7%D9%84%D8%A7%D8%A8%20PDF." target="_blank" rel="noopener">اطلب النظام</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card" data-category="shop">
+            <div class="project-banner banner-teal">
+              <span class="banner-badge">C# WinForms • SQL Server</span>
+              <div class="banner-title">نظام الفواتير والمبيعات للمتاجر والسوبرماركت</div>
+            </div>
+            <div class="project-body">
+              <p class="project-desc">
+                مصمّم خصيصاً للمحلات التي تعتمد على التسليم المباشر والدفتر الورقي، بواجهة سهلة جداً يتعلمها الموظف خلال دقائق بدون تعقيد.
+              </p>
+              <ul class="feature-list">
+                <li>إصدار فاتورة الزبون + ورقة التجهيز للموظف تلقائياً</li>
+                <li>يعمل بدون إنترنت وبدون الحاجة لجهاز باركود في البداية</li>
+                <li>مناسب لكتابة اسم الزبون والمبالغ الكبيرة بوضوح تام</li>
+              </ul>
+              <div class="project-footer">
+                <button class="btn btn-outline btn-sm" onclick="openModal('pos')">عرض التفاصيل</button>
+                <a class="btn btn-wa btn-sm" href="https://wa.me/967770436309?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%B9%D9%86%20%D9%86%D8%B8%D8%A7%D9%85%20%D8%A7%D9%84%D9%81%D9%88%D8%A7%D8%AA%D9%8A%D8%B1%20%D9%88%D8%A7%D9%84%D9%85%D8%A8%D9%8A%D8%B9%D8%A7%D8%AA." target="_blank" rel="noopener">اطلب النظام</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>هل لديك فكرة أو دفتر ورقي تريد تحويله إلى نظام؟</h2>
+            <p>تواصل معي الآن عبر الواتساب على الرقم <strong dir="ltr">770436309</strong> لأريك نموذجاً عملياً يناسب عملك.</p>
+          </div>
+          <a class="btn btn-wa" href="https://wa.me/967770436309?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D9%84%D8%AF%D9%8A%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%AA%D9%87%20%D9%85%D8%B9%D9%83." target="_blank" rel="noopener">
+            محادثة واتساب الآن
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 محمد مارسيل العامري — جميع الحقوق محفوظة &nbsp;|&nbsp; لحج، اليمن &nbsp;|&nbsp; <span dir="ltr">770436309</span>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modalOverlay" onclick="if(event.target === this) closeModal()">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h3 id="modalTitle">تفاصيل المشروع</h3>
+        <button class="close-btn" onclick="closeModal()" aria-label="إغلاق">×</button>
+      </div>
+      <p id="modalDesc"></p>
+      <div class="modal-features">
+        <ul class="feature-list" id="modalFeatures"></ul>
+      </div>
+      <div class="modal-actions">
+        <a id="modalWaLink" class="btn btn-wa" href="#" target="_blank" rel="noopener">اطلب نسخة أو عرضاً عبر واتساب</a>
+        <button class="btn btn-outline" onclick="closeModal()">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <a class="wa-float" href="https://wa.me/967770436309" target="_blank" rel="noopener">
+    <span>💬</span> تواصل واتساب
+  </a>
+
+  <script>
+    const projectDetails = {
+      hospital: {
+        title: "نظام إدارة المستشفيات والعيادات + بطاقة QR",
+        desc: "مشروع متكامل بـ C# WinForms و SQL Server لإدارة العمل اليومي داخل العيادات والمستشفيات بدون الحاجة للإنترنت.",
+        features: [
+          "تسجيل بيانات المرضى والبحث الفوري وتحديث السجلات",
+          "إدارة المواعيد والأطباء والأقسام وطابور العيادات",
+          "شاشة المدير الطبي بصلاحية دخول مستقلة",
+          "توليد بطاقة مريض PNG تتضمن رمز QR حقيقياً يُقرأ بأي جوال",
+          "عرض المواعيد المؤكدة والقادمة فقط داخل رمز QR",
+          "توزيع تلقائي متجاوب لعناصر الشاشة الرئيسية وحواف واضحة للنوافذ الفرعية"
+        ],
+        waText: "السلام عليكم محمد، أريد الاستفسار عن نظام إدارة المستشفيات والعيادات مع بطاقة QR."
+      },
+      school: {
+        title: "نظام كشوفات الطلاب وتصدير PDF متعدد الصفحات",
+        desc: "نظام عملي وسهل الاستخدام لتحويل كشوفات الطلاب الورقية إلى قاعدة بيانات مرتبة وتقارير A4 جاهزة للطباعة.",
+        features: [
+          "إضافة وتعديل وحذف بيانات الطلاب (الصف، ولي الأمر، الرسوم، المعدل)",
+          "بحث فوري بالاسم وتصفية حسب الصف أو الشعبة",
+          "تصدير كشف PDF مقاس A4 متعدد الصفحات بدون مكتبات خارجية",
+          "تكرار رأس الجدول تلقائياً في كل صفحة مع ترقيم (صفحة X من Y)",
+          "معاينة الكشف قبل الطباعة مع ملخص ختامي للأعداد والرسوم",
+          "قابل للربط مع SQL Server وتخصيص اسم المدرسة وشعارها"
+        ],
+        waText: "السلام عليكم محمد، أريد الاستفسار عن نظام كشوفات الطلاب مع تصدير PDF."
+      },
+      pos: {
+        title: "نظام الفواتير والمبيعات للمتاجر والسوبرماركت",
+        desc: "نسخة مبسّطة مخصّصة للمحلات التي تعتمد على الكاشير والطلب المباشر لتقليل أخطاء الحساب وتوفير الوقت.",
+        features: [
+          "إصدار الفواتير بسرعة بواجهة عربية واضحة ومريحة للعين",
+          "طباعة فاتورة الزبون النهائية ونسخة التجهيز للموظف",
+          "إمكانية كتابة اسم الزبون وحفظ سجل الفواتير في SQL Server",
+          "يدعم المبالغ الكبيرة وتنسيق الأعمدة الواضح في الطباعة",
+          "يعمل بدون إنترنت على أي جهاز ويندوز عادي"
+        ],
+        waText: "السلام عليكم محمد، أريد الاستفسار عن نظام الفواتير والمبيعات للمتاجر."
+      }
+    };
+
+    function openModal(key) {
+      const data = projectDetails[key];
+      if (!data) return;
+      document.getElementById("modalTitle").textContent = data.title;
+      document.getElementById("modalDesc").textContent = data.desc;
+      const ul = document.getElementById("modalFeatures");
+      ul.innerHTML = "";
+      data.features.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        ul.appendChild(li);
+      });
+      document.getElementById("modalWaLink").href =
+        "https://wa.me/967770436309?text=" + encodeURIComponent(data.waText);
+      document.getElementById("modalOverlay").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modalOverlay").classList.remove("open");
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        document.querySelectorAll(".project-card").forEach(card => {
+          card.style.display = (filter === "all" || card.dataset.category === filter) ? "flex" : "none";
+        });
+      });
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeModal();
+    });
+  </script>
+</body>
+</html>
